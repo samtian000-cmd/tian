@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>6个月减脂增肌打卡</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      background: #f5f5f5;
+      color: #222;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+    header {
+      padding: 4px 4px 10px 4px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+    }
+    header p {
+      margin: 4px 0 0 0;
+      font-size: 12px;
+      color: #666;
+    }
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .card h2 {
+      margin: 0 0 6px 0;
+      font-size: 16px;
+    }
+    .card h3 {
+      margin: 6px 0 4px 0;
+      font-size: 14px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    .inline {
+      display: inline-flex;
+      align-items: center;
+      font-size: 13px;
+      margin-right: 12px;
+    }
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 8px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      font-size: 14px;
+      background: #fafafa;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 60px;
+    }
+    input[type="checkbox"] {
+      margin-right: 4px;
+    }
+    .row {
+      display: flex;
+      gap: 8px;
+    }
+    .row .col {
+      flex: 1;
+    }
+    .tag {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #e6f0ff;
+      color: #1f6feb;
+      font-size: 11px;
+      margin-left: 6px;
+    }
+    .exercise-list {
+      border-top: 1px dashed #eee;
+      margin-top: 6px;
+      padding-top: 6px;
+    }
+    .exercise {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      padding: 4px 0;
+      border-bottom: 1px dashed #f0f0f0;
+    }
+    .exercise:last-child {
+      border-bottom: none;
+    }
+    .exercise-main {
+      flex: 1;
+      padding-right: 8px;
+    }
+    .exercise-main span.exercise-target {
+      display: inline-block;
+      margin-left: 4px;
+      font-size: 11px;
+      color: #888;
+    }
+    .exercise input.exercise-done {
+      flex-shrink: 0;
+    }
+    #save-btn {
+      width: 100%;
+      padding: 10px;
+      border-radius: 999px;
+      border: none;
+      font-size: 16px;
+      font-weight: 600;
+      background: #007bff;
+      color: #fff;
+      margin-top: 4px;
+      cursor: pointer;
+    }
+    #save-btn:active {
+      opacity: 0.85;
+    }
+    #save-message {
+      text-align: center;
+      font-size: 13px;
+      color: #28a745;
+      min-height: 18px;
+      margin-top: 4px;
+    }
+    .muted {
+      color: #888;
+      font-size: 12px;
+    }
+    .history-item {
+      padding: 6px 0;
+      border-bottom: 1px solid #eee;
+    }
+    .history-item:last-child {
+      border-bottom: none;
+    }
+    .history-date {
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .history-line {
+      font-size: 12px;
+      color: #555;
+    }
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .small-text {
+      font-size: 11px;
+      color: #999;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>6个月减脂增肌打卡</h1>
+    <p>目标：160 → 150 斤（增肌减脂并行，深圳南山打卡版）</p>
+  </header>
+
+  <div class="card">
+    <div class="section-title">
+      <h2>基础信息</h2>
+      <span class="small-text">每天1小时内 · 建议晚上固定时间填写</span>
+    </div>
+    <label for="date">日期</label>
+    <input type="date" id="date">
+
+    <div class="row">
+      <div class="col">
+        <label for="weight">体重 (斤)</label>
+        <input type="number" id="weight" inputmode="decimal" placeholder="例如：160">
+      </div>
+      <div class="col">
+        <label for="waist">腰围 (cm)</label>
+        <input type="number" id="waist" inputmode="decimal" placeholder="例如：85">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <label for="steps">今日步数</label>
+        <input type="number" id="steps" inputmode="numeric" placeholder="例如：8000">
+      </div>
+      <div class="col">
+        <label for="sleep">睡眠 (小时)</label>
+        <input type="number" id="sleep" inputmode="decimal" placeholder="例如：7.0">
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">
+      <h2>训练打卡<span class="tag">健身房 / 公园</span></h2>
+      <span class="small-text">会根据星期自动推荐类型</span>
+    </div>
+
+    <label for="training-type">今日训练类型</label>
+    <select id="training-type">
+      <option value="">请选择训练类型</option>
+      <option value="upper_push">上肢力量（胸肩三头）</option>
+      <option value="lower_body_core">下肢力量 + 核心</option>
+      <option value="upper_pull">上肢力量（背二头）</option>
+      <option value="full_body_glutes">全身力量 / 臀腿强化</option>
+      <option value="cardio_park">有氧 / 公园活动</option>
+      <option value="rest_light">休息 / 轻活动（拉伸&快走）</option>
+      <option value="rest_recovery">休息 / 恢复日</option>
+    </select>
+
+    <label class="inline">
+      <input type="checkbox" id="training-done">
+      今日训练完成
+    </label>
+
+    <div class="row">
+      <div class="col">
+        <label for="training-duration">训练时长 (分钟)</label>
+        <input type="number" id="training-duration" inputmode="numeric" placeholder="30–60">
+      </div>
+    </div>
+
+    <div id="exercise-list" class="exercise-list">
+      <!-- 具体动作列表（自动生成） -->
+    </div>
+
+    <label for="training-notes">训练备注（如：卧推40kg×8，状态感觉等）</label>
+    <textarea id="training-notes" placeholder="可选填写，不想写就留空"></textarea>
+  </div>
+
+  <div class="card">
+    <div class="section-title">
+      <h2>饮食记录<span class="tag">控制热量 · 蛋白优先</span></h2>
+    </div>
+
+    <h3>早餐</h3>
+    <label for="breakfast-example">示例搭配（可选，不选也可以）</label>
+    <select id="breakfast-example">
+      <option value="">不选择示例</option>
+      <option value="b1">2个鸡蛋 + 无糖豆浆 + 全麦面包（约25g蛋白）</option>
+      <option value="b2">燕麦 + 牛奶/无糖酸奶 + 蛋白粉（约30g蛋白）</option>
+      <option value="b3">鸡胸肉三明治 + 黑咖啡（约25g蛋白）</option>
+    </select>
+    <label for="breakfast-actual">实际吃了什么</label>
+    <input type="text" id="breakfast-actual" placeholder="例如：鸡蛋2个 + 豆浆">
+    <label class="inline">
+      <input type="checkbox" id="breakfast-protein-ok"> 蛋白大致达标
+    </label>
+
+    <h3>午餐</h3>
+    <label for="lunch-example">示例搭配</label>
+    <select id="lunch-example">
+      <option value="">不选择示例</option>
+      <option value="l1">双份鸡胸/牛肉 + 半份米饭 + 1份蔬菜</option>
+      <option value="l2">烧腊：去皮鸡腿/叉烧 + 半份饭 + 烫青菜</option>
+      <option value="l3">沙县/快餐：卤鸡腿/牛肉 + 青菜 + 半碗饭</option>
+    </select>
+    <label for="lunch-actual">实际吃了什么</label>
+    <input type="text" id="lunch-actual" placeholder="例如：鸡腿 + 青菜 + 半碗饭">
+    <label class="inline">
+      <input type="checkbox" id="lunch-protein-ok"> 蛋白大致达标
+    </label>
+
+    <h3>晚餐</h3>
+    <label for="dinner-example">示例搭配</label>
+    <select id="dinner-example">
+      <option value="">不选择示例</option>
+      <option value="d1">鸡胸/牛肉/鱼肉 + 蔬菜 + 少量土豆/地瓜</option>
+      <option value="d2">虾 + 西兰花/蘑菇 + 少量米饭</option>
+      <option value="d3">鸡胸/金枪鱼沙拉 + 少量水果</option>
+    </select>
+    <label for="dinner-actual">实际吃了什么</label>
+    <input type="text" id="dinner-actual" placeholder="例如：鱼肉 + 蔬菜">
+    <label class="inline">
+      <input type="checkbox" id="dinner-protein-ok"> 蛋白大致达标
+    </label>
+
+    <h3>加餐（可选）</h3>
+    <label for="snack-example">示例搭配</label>
+    <select id="snack-example">
+      <option value="">不选择示例</option>
+      <option value="s1">无糖酸奶 + 一小把坚果</option>
+      <option value="s2">蛋白粉1勺 + 水</option>
+      <option value="s3">低糖奶酪/芝士条</option>
+    </select>
+    <label for="snack-actual">实际加餐</label>
+    <input type="text" id="snack-actual" placeholder="没有加餐可留空">
+    <label class="inline">
+      <input type="checkbox" id="snack-protein-ok"> 含一定蛋白
+    </label>
+
+    <div style="margin-top:6px;">
+      <label class="inline">
+        <input type="checkbox" id="sugar-drink"> 今天有喝含糖饮料
+      </label>
+      <label class="inline">
+        <input type="checkbox" id="late-snack"> 今天有夜宵
+      </label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>主观感觉 & 备注</h2>
+    <div class="row">
+      <div class="col">
+        <label for="fullness">今日饱腹感（1-5）</label>
+        <input type="number" id="fullness" min="1" max="5" inputmode="numeric" placeholder="3">
+      </div>
+      <div class="col">
+        <label for="mood">今日心情（1-5）</label>
+        <input type="number" id="mood" min="1" max="5" inputmode="numeric" placeholder="4">
+      </div>
+    </div>
+    <label for="notes">备注</label>
+    <textarea id="notes" placeholder="例如：加班晚了点训练，今天状态不错，深蹲有进步等"></textarea>
+  </div>
+
+  <button id="save-btn">保存今日打卡</button>
+  <div id="save-message"></div>
+
+  <div class="card">
+    <div class="section-title">
+      <h2>最近记录</h2>
+      <span class="small-text">展示最近7天</span>
+    </div>
+    <div id="history-list" class="history-list"></div>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = "fitnessLogs_6month_plan";
+
+  const TRAINING_TEMPLATES = {
+    upper_push: {
+      label: "上肢力量（胸肩三头）",
+      exercises: [
+        { name: "平板卧推 / 器械卧推", target: "4 × 8–10次" },
+        { name: "上斜哑铃卧推 / 器械上斜推", target: "3 × 10–12次" },
+        { name: "哑铃肩推 / 器械肩推", target: "3 × 10–12次" },
+        { name: "侧平举", target: "3 × 12–15次" },
+        { name: "绳索下压 / 俯身臂屈伸", target: "3 × 12–15次" },
+        { name: "平板支撑", target: "3 × 30–40秒" }
+      ]
+    },
+    lower_body_core: {
+      label: "下肢力量 + 核心",
+      exercises: [
+        { name: "深蹲（史密斯 / 自由）", target: "4 × 8–10次" },
+        { name: "腿举", target: "3 × 10–12次" },
+        { name: "罗马尼亚硬拉", target: "3 × 8–10次" },
+        { name: "行走弓步蹲", target: "3 × 每腿10–12步" },
+        { name: "卷腹 / 仰卧起坐", target: "3 × 15–20次" },
+        { name: "举腿 / 悬垂举腿（可选）", target: "3 × 10–15次" }
+      ]
+    },
+    upper_pull: {
+      label: "上肢力量（背二头）",
+      exercises: [
+        { name: "高位下拉", target: "4 × 8–12次" },
+        { name: "坐姿划船", target: "3 × 10–12次" },
+        { name: "单臂哑铃划船", target: "3 × 每侧10–12次" },
+        { name: "反向飞鸟 / 后束飞鸟", target: "3 × 12–15次" },
+        { name: "哑铃弯举", target: "3 × 10–12次" },
+        { name: "集中弯举 / 牧师椅弯举（可选）", target: "2 × 10–12次" }
+      ]
+    },
+    full_body_glutes: {
+      label: "全身力量 / 臀腿强化",
+      exercises: [
+        { name: "硬拉 / 罗马尼亚硬拉", target: "4 × 6–8次" },
+        { name: "臀桥 / 杠铃臀推", target: "3 × 10–12次" },
+        { name: "俯卧撑（可跪姿）", target: "3 × 尽力而为" },
+        { name: "引体向上 / 辅助引体向上（可选）", target: "3 × 尽力而为" },
+        { name: "山羊挺身 / 罗马椅背伸", target: "3 × 12–15次" },
+        { name: "平板支撑 / 侧平板支撑", target: "3 × 30–40秒" }
+      ]
+    },
+    cardio_park: {
+      label: "有氧 / 公园活动",
+      exercises: [
+        { name: "公园快走或慢跑", target: "30–40分钟" },
+        { name: "间歇快走 / 慢跑（体能好可选）", target: "20分钟：1分钟快 + 1分钟慢" },
+        { name: "台阶上下 / 爬坡（可选）", target: "10–15分钟" }
+      ]
+    },
+    rest_light: {
+      label: "休息 / 轻活动（拉伸&快走）",
+      exercises: [
+        { name: "全身拉伸", target: "10–15分钟" },
+        { name: "轻松快走", target: "20–30分钟" }
+      ]
+    },
+    rest_recovery: {
+      label: "休息 / 恢复",
+      exercises: [
+        { name: "散步", target: "20–30分钟（可选）" },
+        { name: "轻度拉伸 / 简单瑜伽", target: "10–20分钟（可选）" }
+      ]
+    }
+  };
+
+  function getAllLogs() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) {
+      console.error("读取日志失败", e);
+      return {};
+    }
+  }
+
+  function saveAllLogs(logs) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+    } catch (e) {
+      console.error("保存日志失败", e);
+    }
+  }
+
+  function getWeekdayText(dateStr) {
+    if (!dateStr) return "";
+    const d = new Date(dateStr + "T00:00:00");
+    const arr = ["周日","周一","周二","周三","周四","周五","周六"];
+    return arr[d.getDay()] || "";
+  }
+
+  function renderExerciseList(trainingType, savedExercises) {
+    const container = document.getElementById("exercise-list");
+    container.innerHTML = "";
+    const tpl = TRAINING_TEMPLATES[trainingType];
+    if (!tpl) return;
+
+    const doneMap = {};
+    if (savedExercises && Array.isArray(savedExercises)) {
+      savedExercises.forEach(ex => {
+        if (ex && ex.name) {
+          doneMap[ex.name] = !!ex.done;
+        }
+      });
+    }
+
+    tpl.exercises.forEach(ex => {
+      const row = document.createElement("div");
+      row.className = "exercise";
+      row.dataset.exerciseName = ex.name;
+
+      const main = document.createElement("div");
+      main.className = "exercise-main";
+      const nameSpan = document.createElement("span");
+      nameSpan.textContent = ex.name;
+      const targetSpan = document.createElement("span");
+      targetSpan.className = "exercise-target";
+      targetSpan.textContent = ex.target;
+      main.appendChild(nameSpan);
+      main.appendChild(targetSpan);
+
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.className = "exercise-done";
+      if (doneMap[ex.name]) {
+        checkbox.checked = true;
+      }
+
+      row.appendChild(main);
+      row.appendChild(checkbox);
+      container.appendChild(row);
+    });
+  }
+
+  function resetForm() {
+    ["weight","waist","steps","sleep","training-duration","fullness","mood"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = "";
+    });
+    document.getElementById("training-type").value = "";
+    document.getElementById("training-done").checked = false;
+    document.getElementById("exercise-list").innerHTML = "";
+    document.getElementById("training-notes").value = "";
+
+    const meals = ["breakfast","lunch","dinner","snack"];
+    meals.forEach(prefix => {
+      const sel = document.getElementById(prefix + "-example");
+      const act = document.getElementById(prefix + "-actual");
+      const pro = document.getElementById(prefix + "-protein-ok");
+      if (sel) sel.value = "";
+      if (act) act.value = "";
+      if (pro) pro.checked = false;
+    });
+
+    document.getElementById("sugar-drink").checked = false;
+    document.getElementById("late-snack").checked = false;
+    document.getElementById("notes").value = "";
+  }
+
+  function fillForm(log) {
+    const setVal = (id, value) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (value === null || value === undefined) {
+        el.value = "";
+      } else {
+        el.value = value;
+      }
+    };
+
+    setVal("weight", log.weight);
+    setVal("waist", log.waist);
+    setVal("steps", log.steps);
+    setVal("sleep", log.sleepHours);
+    setVal("training-duration", log.trainingDuration);
+    setVal("fullness", log.fullness);
+    setVal("mood", log.mood);
+    setVal("training-notes", log.trainingNotes || "");
+    setVal("notes", log.notes || "");
+
+    const trainingTypeSelect = document.getElementById("training-type");
+    trainingTypeSelect.value = log.trainingType || "";
+    document.getElementById("training-done").checked = !!log.trainingDone;
+
+    if (log.trainingType) {
+      renderExerciseList(log.trainingType, log.exercises || []);
+    } else {
+      document.getElementById("exercise-list").innerHTML = "";
+    }
+
+    const meals = ["breakfast","lunch","dinner","snack"];
+    meals.forEach(prefix => {
+      const m = log.meals && log.meals[prefix] ? log.meals[prefix] : {};
+      const sel = document.getElementById(prefix + "-example");
+      const act = document.getElementById(prefix + "-actual");
+      const pro = document.getElementById(prefix + "-protein-ok");
+      if (sel) sel.value = m.example || "";
+      if (act) act.value = m.actual || "";
+      if (pro) pro.checked = !!m.proteinOk;
+    });
+
+    document.getElementById("sugar-drink").checked = !!log.sugarDrink;
+    document.getElementById("late-snack").checked = !!log.lateSnack;
+  }
+
+  function setDefaultTrainingTypeByWeekday(dateStr) {
+    if (!dateStr) return;
+    const d = new Date(dateStr + "T00:00:00");
+    const day = d.getDay(); // 0=周日
+    const map = {
+      0: "rest_recovery",     // 周日
+      1: "upper_push",        // 周一
+      2: "lower_body_core",   // 周二
+      3: "rest_light",        // 周三
+      4: "upper_pull",        // 周四
+      5: "full_body_glutes",  // 周五
+      6: "cardio_park"        // 周六
+    };
+    const type = map[day] || "";
+    const select = document.getElementById("training-type");
+    select.value = type;
+    if (type) {
+      renderExerciseList(type, null);
+    } else {
+      document.getElementById("exercise-list").innerHTML = "";
+    }
+  }
+
+  function saveCurrentLog() {
+    const dateInput = document.getElementById("date");
+    const date = dateInput.value;
+    if (!date) {
+      alert("请先选择日期");
+      return;
+    }
+
+    const getNumber = (id) => {
+      const v = document.getElementById(id).value.trim();
+      if (!v) return null;
+      const n = Number(v);
+      return isNaN(n) ? null : n;
+    };
+
+    const log = {
+      date,
+      weight: getNumber("weight"),
+      waist: getNumber("waist"),
+      steps: getNumber("steps"),
+      sleepHours: getNumber("sleep"),
+      trainingType: document.getElementById("training-type").value,
+      trainingDone: document.getElementById("training-done").checked,
+      trainingDuration: getNumber("training-duration"),
+      trainingNotes: document.getElementById("training-notes").value.trim(),
+      meals: {},
+      sugarDrink: document.getElementById("sugar-drink").checked,
+      lateSnack: document.getElementById("late-snack").checked,
+      fullness: getNumber("fullness"),
+      mood: getNumber("mood"),
+      notes: document.getElementById("notes").value.trim(),
+      exercises: []
+    };
+
+    // 记录动作完成情况
+    document.querySelectorAll("#exercise-list .exercise").forEach(row => {
+      const name = row.dataset.exerciseName || "";
+      const done = row.querySelector("input.exercise-done")?.checked || false;
+      if (name) {
+        log.exercises.push({ name, done });
+      }
+    });
+
+    // 饮食
+    ["breakfast","lunch","dinner","snack"].forEach(prefix => {
+      log.meals[prefix] = {
+        example: document.getElementById(prefix + "-example").value,
+        actual: document.getElementById(prefix + "-actual").value.trim(),
+        proteinOk: document.getElementById(prefix + "-protein-ok").checked
+      };
+    });
+
+    const logs = getAllLogs();
+    logs[date] = log;
+    saveAllLogs(logs);
+    renderHistory();
+
+    const msg = document.getElementById("save-message");
+    msg.textContent = "已保存 ✅";
+    setTimeout(() => {
+      msg.textContent = "";
+    }, 1500);
+  }
+
+  function renderHistory() {
+    const container = document.getElementById("history-list");
+    const logs = getAllLogs();
+    const dates = Object.keys(logs).sort();
+    container.innerHTML = "";
+
+    if (dates.length === 0) {
+      const p = document.createElement("p");
+      p.className = "muted";
+      p.textContent = "暂无记录，先从今天开始打卡吧～";
+      container.appendChild(p);
+      return;
+    }
+
+    const recent = dates.slice(-7).reverse(); // 最近7天，最新在上
+    recent.forEach(date => {
+      const log = logs[date];
+      const item = document.createElement("div");
+      item.className = "history-item";
+
+      const title = document.createElement("div");
+      title.className = "history-date";
+      title.textContent = date + "（" + getWeekdayText(date) + "）";
+
+      const line = document.createElement("div");
+      line.className = "history-line";
+      const parts = [];
+      if (log.weight != null) {
+        parts.push("体重：" + log.weight + "斤");
+      }
+      if (log.trainingType) {
+        const label = TRAINING_TEMPLATES[log.trainingType]?.label || log.trainingType;
+        parts.push("训练：" + label + (log.trainingDone ? " ✅" : " ❌"));
+      }
+      if (log.trainingDuration != null) {
+        parts.push("时长：" + log.trainingDuration + "分钟");
+      }
+      if (log.sugarDrink) {
+        parts.push("含糖饮料：有");
+      }
+      if (log.lateSnack) {
+        parts.push("夜宵：有");
+      }
+      line.textContent = parts.join(" | ");
+
+      item.appendChild(title);
+      item.appendChild(line);
+      container.appendChild(item);
+    });
+  }
+
+  function handleDateChange() {
+    const date = document.getElementById("date").value;
+    const logs = getAllLogs();
+    const log = logs[date];
+    if (log) {
+      fillForm(log);
+    } else {
+      resetForm();
+      setDefaultTrainingTypeByWeekday(date);
+    }
+    renderHistory();
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const dateInput = document.getElementById("date");
+    const today = new Date();
+    const todayStr = today.toISOString().slice(0, 10);
+    dateInput.value = todayStr;
+
+    dateInput.addEventListener("change", handleDateChange);
+
+    document.getElementById("training-type").addEventListener("change", (e) => {
+      const date = document.getElementById("date").value;
+      const logs = getAllLogs();
+      const log = logs[date];
+      const type = e.target.value;
+      const savedExercises = log && log.trainingType === type ? log.exercises : null;
+      renderExerciseList(type, savedExercises);
+    });
+
+    document.getElementById("save-btn").addEventListener("click", saveCurrentLog);
+
+    // 初始化
+    handleDateChange();
+  });
+</script>
+</body>
+</html>
